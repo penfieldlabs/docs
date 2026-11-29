@@ -132,7 +132,7 @@ The tools are described in the [MCP Tool Reference](../mcp/mcp-integration.md). 
 |---------|---------------|
 | The app reports `404` or "not found" | Use the bare URL `https://mcp.penfield.app`. Do not add `/mcp` or `/sse` |
 | The app reports `401` or "authentication required" and no sign-in page opens | The app did not start the OAuth sign-in. Check that it supports OAuth for remote MCP servers. If it does not, use [mcp-remote](mcp-remote-setup.md) |
-| You pasted an API key into a header field | Remove it. The MCP server does not accept API keys. API keys are for the [REST API](../api/README.md) |
+| You pasted an API key into a header field | Remove it. The MCP server does not accept raw API keys (`tm_..._ak_...`); interactive apps sign in with OAuth (see [Authentication](../api/endpoints/authentication.md) for exchanging API keys for JWTs in headless scripts) |
 | The app asks for a client ID and has no automatic option | Register a client yourself as shown in [Authentication](../api/endpoints/authentication.md#step-2-register-client-optional), using the redirect URL your app gives you, and enter the `client_id` it returns |
 | The app only supports the SSE transport or only local servers | Use [mcp-remote](mcp-remote-setup.md) |
 | The sign-in worked before and tools now fail | Remove the connection in the app and add it again |

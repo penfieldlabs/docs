@@ -121,7 +121,7 @@ The simplest authentication method. Exchange an API key for JWT tokens.
 **When to use:**
 - Getting started quickly
 - Server-to-server integrations
-- Scripts and automation
+- Scripts, CI, and headless MCP automation (the returned JWT `access_token` works on both `https://api.penfield.app/api/v2` and `https://mcp.penfield.app`; raw `tm_..._ak_...` keys are only sent to `/api/v2/auth/token`)
 
 ### Exchange API Key for JWT
 

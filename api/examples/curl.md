@@ -287,6 +287,34 @@ curl -X DELETE "https://api.penfield.app/api/v2/artifacts?path=/notes/python-tip
 
 ---
 
+## Exports
+
+### Create Export Job
+
+```bash
+curl -X POST https://api.penfield.app/api/v2/exports \
+-H "Authorization: Bearer $JWT_TOKEN" \
+-H "Content-Type: application/json" \
+-d '{}'
+```
+
+### Poll Export Status
+
+```bash
+curl -X GET https://api.penfield.app/api/v2/exports/eb1a500f-a4f9-4e7e-8fe8-d4a936e36685 \
+-H "Authorization: Bearer $JWT_TOKEN"
+```
+
+### Download Completed Export Archive
+
+```bash
+curl -X GET https://api.penfield.app/api/v2/exports/eb1a500f-a4f9-4e7e-8fe8-d4a936e36685/download \
+-H "Authorization: Bearer $JWT_TOKEN" \
+-o penfield-export.zip
+```
+
+---
+
 ## Tags
 
 ### Add Tags

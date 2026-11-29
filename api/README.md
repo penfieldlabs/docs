@@ -43,6 +43,7 @@ Penfield is a persistent memory and knowledge graph system for AI assistants.
 - [Relationships](endpoints/relationships.md) - Connect memories
 - [Documents](endpoints/documents.md) - Upload and process documents
 - [Artifacts](endpoints/artifacts.md) - File storage
+- [Exports](endpoints/exports.md) - Full account backup archives
 - [Analysis](endpoints/analysis.md) - Memory analysis tools
 - [Tags](endpoints/tags.md) - Tag management
 - [Personality](endpoints/personality.md) - Personas and custom instructions
