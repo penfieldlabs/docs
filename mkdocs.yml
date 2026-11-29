@@ -90,6 +90,7 @@ nav:
       - Relationships: api/endpoints/relationships.md
       - Documents: api/endpoints/documents.md
       - Artifacts: api/endpoints/artifacts.md
+      - Exports: api/endpoints/exports.md
       - Analysis: api/endpoints/analysis.md
       - Tags: api/endpoints/tags.md
       - Personality: api/endpoints/personality.md

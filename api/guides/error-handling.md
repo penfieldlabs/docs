@@ -179,7 +179,7 @@ elif response.status_code == 400:
 
 | Code | Message | Cause | Solution |
 |------|---------|-------|----------|
-| `RES_NOT_FOUND` | `Memory with id '...' not found` | The memory, document, relationship, artifact, trait or contradiction does not exist | Verify the ID or path |
+| `RES_NOT_FOUND` | `Memory with id '...' not found` | The memory, document, relationship, artifact, export, trait or contradiction does not exist | Verify the ID or path |
 
 `error.details` names what was looked for:
 
@@ -226,11 +226,20 @@ Context checkpoint names are unique. The MCP `save_context` tool refuses a name 
 
 ---
 
+### Too Early (425)
+
+| Code | Message | Cause | Solution |
+|------|---------|-------|----------|
+| `SYS_INTERNAL_ERROR` | `Export is not ready (status: pending)` | `GET /api/v2/exports/{id}/download` was called before the background export finished | Poll [`GET /api/v2/exports/{id}`](../endpoints/exports.md#get-export-status) until `data.status` is `"ready"` |
+
+---
+
 ### Rate Limit Errors (429)
 
 | Code | Message | Cause | Solution |
 |------|---------|-------|----------|
-| `BIZ_RATE_LIMIT_EXCEEDED` | Rate limit exceeded | Too many requests | Wait and retry |
+| `BIZ_RATE_LIMIT_EXCEEDED` | `Rate limit exceeded` | Too many requests | Wait and retry |
+| `BIZ_RATE_LIMIT_EXCEEDED` | `Another export is already in progress for this user. Wait for it to complete or expire.` | `POST /api/v2/exports` was called while an earlier export job is still `"pending"` or `"running"` | Poll the existing export until it completes before starting another |
 
 ```json
 {

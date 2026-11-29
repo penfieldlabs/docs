@@ -2,7 +2,7 @@
 
 > Penfield is persistent memory for AI assistants. It stores what an AI learns as memories, links them into a knowledge graph, and finds them again with hybrid search, across conversations and across AI apps. An AI connects to Penfield as a remote MCP server at https://mcp.penfield.app, or through the REST API at https://api.penfield.app/api/v2. This file explains Penfield to LLMs and agents and indexes the documentation at https://docs.penfield.app.
 
-Every documentation page is also available as plain Markdown. Take the page path and read it from the public source repository: https://raw.githubusercontent.com/penfieldlabs/docs/main/{path}.md (for example https://raw.githubusercontent.com/penfieldlabs/docs/main/api/endpoints/memories.md).
+Every documentation page is also available as plain Markdown in the public source repository: `https://raw.githubusercontent.com/penfieldlabs/docs/main/{path}.md` (for example `https://raw.githubusercontent.com/penfieldlabs/docs/main/api/endpoints/memories.md`). Section index pages (`/`, `/api/`, `/onboarding/`) live at `README.md`, `api/README.md` and `onboarding/README.md`.
 
 ## What Penfield stores
 
@@ -22,7 +22,7 @@ Choose by what the AI or agent can do.
 1. **Remote MCP server.** Preferred for chat apps and agents with MCP support.
    - Server URL: `https://mcp.penfield.app` (root path, no `/mcp` or `/sse`)
    - Transport: streamable HTTP
-   - Authentication: OAuth 2.1 with PKCE. The client registers itself (dynamic client registration) and the user signs in to Penfield in a browser. API keys are not accepted by the MCP server.
+   - Authentication: OAuth 2.1 with PKCE. The client registers itself (dynamic client registration) and the user signs in to Penfield in a browser. Raw API keys (`tm_..._ak_...`) are not accepted as bearer tokens by the MCP server (headless integrations can exchange an API key for a JWT at `POST /api/v2/auth/token`, or use OAuth device code flow).
    - Apps call this a connector, custom connector, plugin, app or MCP server.
 2. **mcp-remote bridge.** For apps that only start local MCP servers or cannot do the OAuth sign-in: `npx -y mcp-remote https://mcp.penfield.app/`
 3. **REST API.** For scripts, backends and agents without MCP.
@@ -63,7 +63,7 @@ There is no MCP tool that deletes a memory. Memories are deleted through the RES
 - Call `recall` before answering anything that may depend on earlier conversations.
 - Call `store` when something is worth keeping: a decision, a fact about the user or their work, a correction, an insight. Write complete, self-contained thoughts. Add tags (lowercase letters, digits and hyphens, up to 50 characters).
 - After storing, call `connect` to link the new memory to related ones. Links make later recall better.
-- To fix a memory, call `update_memory`. Do not store a second, corrected copy.
+- To fix a typo or edit a memory in place, call `update_memory`. When the change itself is worth remembering (a reversed decision or updated fact), call `store` with the new information and link it to the earlier memory with `connect` (`supersedes` or `updates`).
 - Call `save_context` at milestones and before a handoff. Refer to key memories in the description as `memory_id: <uuid>`.
 - Use artifacts for code and long documents. Because artifacts are not searched, also store a short memory with a description of the file and its exact path.
 - Importance does not change search ranking. It is used for filtering and sorting.
@@ -103,6 +103,7 @@ There is no MCP tool that deletes a memory. Memories are deleted through the RES
 - [Relationships](https://docs.penfield.app/api/endpoints/relationships/): create, list, update, delete, bulk create and graph traversal
 - [Documents](https://docs.penfield.app/api/endpoints/documents/): upload, chunking, list, download, delete
 - [Artifacts](https://docs.penfield.app/api/endpoints/artifacts/): file storage, path rules, and how to make artifacts findable
+- [Exports](https://docs.penfield.app/api/endpoints/exports/): create, poll and download a full ZIP archive of memories, relationships, contexts, documents and artifacts
 - [Analysis](https://docs.penfield.app/api/endpoints/analysis/): reflect, summarize, insights, memory history, contradictions, evolve
 - [Tags](https://docs.penfield.app/api/endpoints/tags/): add, remove and list tags, memories by tag, tag limits
 - [Personality](https://docs.penfield.app/api/endpoints/personality/): personas and custom instruction traits

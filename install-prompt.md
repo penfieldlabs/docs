@@ -8,6 +8,7 @@ Copy the prompt below and paste it into your AI assistant. It tells your AI what
 
 Copy everything inside the box below:
 
+<!--email_off-->
 ```text
 Help me set up Penfield. Read all of this before you answer, then work out the best way to connect Penfield to the environment you are running in and guide me through it.
 
@@ -49,7 +50,7 @@ Overview written for AI models: https://docs.penfield.app/llms.txt
    - Base URL: https://api.penfield.app/api/v2
    - API key: the user creates one in the portal (API Keys). Exchange it for an access token:
        POST https://api.penfield.app/api/v2/auth/token   with header   Authorization: Bearer <API key>
-     The response has an access_token (valid 24 hours) and a refresh_token. Send the access token as "Authorization: Bearer <access token>" on every other call. An API key cannot be used directly on those calls, and it cannot be used with the MCP server.
+     The response has an access_token (valid 24 hours) and a refresh_token. Send the access token as "Authorization: Bearer <access token>" on every other call. A raw API key (tm_..._ak_...) cannot be sent directly as the bearer token on other API endpoints or on the MCP server; exchange it for a JWT first (interactive MCP apps use OAuth instead).
    - Device code flow (OAuth, RFC 8628): for command-line tools and headless agents where the user approves in a browser on another device. Discover the endpoints at https://api.penfield.app/.well-known/oauth-authorization-server
    - Authorization code with PKCE: for apps that can open a browser and receive a redirect.
    - Full reference: https://docs.penfield.app/api/
@@ -92,7 +93,7 @@ Ask me to type "Penfield Awaken" in a new conversation (in apps with mentions: "
 If it does not work:
 - "Not found" or 404: the URL must be exactly https://mcp.penfield.app with no /mcp or /sse at the end.
 - 401 or "authentication required" with no sign-in page: the app did not start the OAuth sign-in. Use mcp-remote (way 2).
-- An API key was pasted into a header: remove it. The MCP server does not accept API keys.
+- An API key was pasted into a header: remove it. The MCP server does not accept raw API keys.
 - mcp-remote problems: check that Node.js is installed (node --version), that the JSON is valid, and that the app was restarted.
 - Still stuck: https://docs.penfield.app/onboarding/reconnect-penfield/ or support@penfield.app
 
@@ -103,7 +104,7 @@ Once connected:
 - Before answering something that may depend on earlier work, call recall.
 - When something is worth keeping (a decision, a fact about me or my projects, a correction), call store. Write complete thoughts with context, and add tags.
 - After storing, link related memories with connect. The links are what make later recall good.
-- To correct a memory, call update_memory instead of storing a duplicate.
+- To fix a typo or edit a memory in place, call update_memory. When a decision or fact changed and the history matters, store the new memory and link it to the earlier one with connect (supersedes or updates).
 - At the end of a work session or before a handoff, call save_context with a narrative of where things stand.
 - For code and long documents, use save_artifact. Artifacts are not searched, so also store a short memory that says what the file is and gives its exact path.
 - Suggest that I set my persona and custom instructions at https://portal.penfield.app/personality
@@ -115,6 +116,7 @@ Rules for you while helping me:
 
 Support: support@penfield.app
 ```
+<!--/email_off-->
 
 ---
 

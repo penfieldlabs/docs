@@ -217,6 +217,28 @@ class PenfieldClient:
         response.raise_for_status()
         return response.json()
 
+    # Export operations
+    def create_export(self) -> Dict[str, Any]:
+        """Start an asynchronous account export job (returns 202 Accepted)."""
+        return self._request("POST", "/exports", json={})
+
+    def get_export(self, export_id: str) -> Dict[str, Any]:
+        """Check the status of an export job."""
+        return self._request("GET", f"/exports/{export_id}")
+
+    def download_export(self, export_id: str, output_path: str) -> None:
+        """Stream a ready export ZIP archive to disk."""
+        with self._client.stream(
+            "GET",
+            f"{self.base_url}/api/v2/exports/{export_id}/download",
+            headers={"Authorization": f"Bearer {self.token}"},
+            timeout=120.0
+        ) as response:
+            response.raise_for_status()
+            with open(output_path, "wb") as f:
+                for chunk in response.iter_bytes():
+                    f.write(chunk)
+
     def close(self):
         """Close the client connection."""
         self._client.close()
@@ -341,6 +363,29 @@ results = client.search(
     query="specific topic from document",
     source_types=["document_upload"]
 )
+```
+
+### Account Export
+
+```python
+import time
+
+# Start an export job (202 Accepted)
+job = client.create_export()["data"]
+export_id = job["id"]
+
+# Poll until ready
+while True:
+    state = client.get_export(export_id)["data"]
+    if state["status"] == "ready":
+        print(f"Export ready ({state['file_size_bytes']} bytes): {state['manifest_counts']}")
+        break
+    if state["status"] == "failed":
+        raise RuntimeError(f"Export failed: {state['error_message']}")
+    time.sleep(2)
+
+# Download the ZIP archive
+client.download_export(export_id, f"penfield-export-{export_id}.zip")
 ```
 
 ---

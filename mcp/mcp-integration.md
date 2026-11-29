@@ -21,7 +21,7 @@ The MCP server exposes Penfield's memory and knowledge graph capabilities as too
 
 Most AI apps call this a custom connector, a plugin or an app: you paste the server URL and approve the sign-in. Step-by-step guides for each platform are under [Platform Setup](../onboarding/README.md). For a client without a guide, see [Other MCP Clients](../onboarding/other-clients.md), which also lists the technical details.
 
-The MCP server does not accept an API key as its bearer token. API keys are for the [REST API](../api/README.md).
+The MCP server does not accept a raw API key (`tm_..._ak_...`) as its bearer token. Interactive apps sign in with OAuth 2.1, while headless scripts can exchange an API key for a JWT at `POST /api/v2/auth/token` (see [Authentication](../api/endpoints/authentication.md)).
 
 ---
 
@@ -123,6 +123,18 @@ Store a new memory with automatic type detection.
 
 **Protected types:** `identity_core` and `personality_trait` are managed exclusively through the `/api/v2/personality` endpoints and cannot be created via `store`. The auto-detection will not produce these types.
 
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Stored as fact",
+  "memory_id": "550e8400-e29b-41d4-a716-446655440000",
+  "type": "fact",
+  "importance": 0.8,
+  "confidence": 0.5
+}
+```
+
 ---
 
 ### recall
@@ -148,6 +160,44 @@ Hybrid search (BM25 + vector + graph). Use when you need context before respondi
 | `tags` | array | No | Filter by tags (OR logic) |
 | `start_date` | string | No | Filter by date (ISO 8601) |
 | `end_date` | string | No | Filter by date (ISO 8601) |
+
+**Response:**
+```json
+{
+  "success": true,
+  "query": "async programming patterns",
+  "found": 2,
+  "memories": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "content": "Python async uses asyncio for concurrent operations",
+      "type": "fact",
+      "relevance": 0.75,
+      "created": "2026-01-06T12:00:00.288284Z",
+      "tags": ["async", "python"]
+    },
+    {
+      "id": "f8f02a7f-e7e5-494c-b4d4-7fb21479cd09",
+      "content": "[# Event Loop Guide]\n\nUse asyncio.TaskGroup for structured concurrency in Python 3.11+.",
+      "type": "fact",
+      "relevance": 0.28,
+      "created": "2026-01-06T12:05:00.000000Z",
+      "tags": [],
+      "source_type": "document",
+      "filename": "event-loop-guide.md",
+      "document_id": "3e667c79-0b98-4c6b-8422-f724da507701",
+      "content_with_context": "[# Event Loop Guide]\n\nUse asyncio.TaskGroup for structured concurrency in Python 3.11+.",
+      "chunk_index": 0,
+      "total_chunks": 1
+    }
+  ]
+}
+```
+
+**Notes:**
+- Memory hits include `id`, `content`, `type`, `relevance`, `created`, and `tags` (for full score breakdowns and `metadata.graph_context`, use [`POST /api/v2/search/hybrid`](../api/endpoints/search.md#hybrid-search)).
+- Document chunk hits additionally include `source_type: "document"`, `filename`, `document_id`, `content_with_context`, `chunk_index`, and `total_chunks`.
+- Memories linked with `connect` (including `supersedes`) remain active and appear in `recall` results alongside newer memories; only memories replaced through [`POST /api/v2/memories/{id}/evolve`](../api/endpoints/analysis.md#evolve-memory) or contradiction resolution are deactivated and excluded from search.
 
 ---
 
@@ -199,6 +249,21 @@ Get a specific memory by ID. Like `search`, it is part of the tool pair ChatGPT 
 |-----------|------|----------|-------------|
 | `id` | UUID | Yes | Memory ID to fetch |
 
+**Response:**
+```json
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "title": "Python async uses asyncio for concurrent operations",
+  "url": "https://mcp.penfield.app/memory/550e8400-e29b-41d4-a716-446655440000",
+  "text": "Python async uses asyncio for concurrent operations",
+  "type": "fact",
+  "importance": 0.8,
+  "created_at": "2026-01-06T12:00:00.288284Z",
+  "tags": ["async", "python"],
+  "metadata": {}
+}
+```
+
 ---
 
 ### update_memory
@@ -220,6 +285,16 @@ Update an existing memory.
 | `content` | string | No | New content |
 | `importance` | number | No | New importance (0-1) |
 | `tags` | array | No | New tags (replaces existing) |
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Memory updated",
+  "memory_id": "550e8400-e29b-41d4-a716-446655440000",
+  "updated_fields": ["content", "importance", "tags"]
+}
+```
 
 ---
 
@@ -247,6 +322,19 @@ Create a relationship between two memories.
 > - MCP `from_memory` → REST API `from_id`
 > - MCP `to_memory` → REST API `to_id`
 
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Connected with supports",
+  "relationship_id": "b3d15c9c-fb31-458b-8376-5efe5ac25fff",
+  "from_id": "uuid-1",
+  "to_id": "uuid-2",
+  "relationship_type": "supports",
+  "strength": 0.8
+}
+```
+
 ---
 
 ### disconnect
@@ -273,6 +361,16 @@ Remove a relationship between two memories.
 
 > **Permission:** Requires the `delete` scope.
 
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Connection removed",
+  "from_id": "uuid-1",
+  "to_id": "uuid-2"
+}
+```
+
 ---
 
 ### explore
@@ -292,6 +390,44 @@ Traverse the knowledge graph from a starting memory.
 | `start_memory` | UUID | Yes | Starting memory ID |
 | `max_depth` | number | No | Max traversal depth (default: 3, max: 10) |
 | `relationship_types` | array | No | Filter by relationship types |
+
+**Response:**
+```json
+{
+  "success": true,
+  "start_memory": "550e8400-e29b-41d4-a716-446655440000",
+  "paths_found": 1,
+  "max_depth_reached": 1,
+  "paths": [
+    {
+      "nodes": [
+        {
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "preview": "Python async uses asyncio for concurrent operations",
+          "type": "fact",
+          "tags": ["async", "python"]
+        },
+        {
+          "id": "660f9500-f30c-52e5-b827-557766551111",
+          "preview": "Blocking I/O inside an async def stalls the event loop...",
+          "type": "insight",
+          "tags": ["async", "python"]
+        }
+      ],
+      "relationships": [
+        {
+          "id": "b3d15c9c-fb31-458b-8376-5efe5ac25fff",
+          "type": "supports",
+          "strength": 0.85
+        }
+      ],
+      "depth": 1
+    }
+  ]
+}
+```
+
+**Note:** `explore` traverses connections in either direction (`ANY`) and returns `{id, type, strength}` for each relationship along the path. For explicit `from_id` and `to_id` endpoints on each relationship, use [`POST /api/v2/relationships/traverse`](../api/endpoints/relationships.md#graph-traversal).
 
 ---
 
@@ -314,6 +450,39 @@ Analyze memory patterns and generate insights.
 | `include_documents` | boolean | No | Include document chunks (default: false) |
 | `start_date` | string | No | Filter by date (ISO 8601) |
 | `end_date` | string | No | Filter by date (ISO 8601) |
+
+**Response:**
+```json
+{
+  "success": true,
+  "time_window": "week",
+  "memories_analyzed": 2,
+  "active_topics": ["python", "asyncio", "concurrency", "taskgroup"],
+  "top_memories": [
+    {
+      "content": "Structured concurrency with TaskGroup cancels sibling tasks cleanly on error.",
+      "type": "insight",
+      "importance": 0.85,
+      "score": 0.62
+    }
+  ],
+  "patterns": [
+    {
+      "pattern": "High Access Frequency",
+      "memory_count": 0,
+      "description": "Memories accessed more than 5 times"
+    }
+  ],
+  "insights": [
+    {
+      "type": "supports",
+      "count": 1,
+      "description": "1 supports relationships"
+    }
+  ],
+  "contexts": []
+}
+```
 
 ---
 
@@ -401,6 +570,31 @@ Restore a saved checkpoint.
 | `limit` | number | No | Max memories to return (default: 20) |
 
 **Special case:** `name: "awakening"` loads the user's personality configuration.
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Context 'API Investigation' restored",
+  "context_id": "542b6389-52db-432e-9ea5-076bceeea521",
+  "description": "Found the bug in auth flow...",
+  "memories_restored": 1,
+  "total_memories": 1,
+  "memories": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "content": "Python async uses asyncio for concurrent operations",
+      "memory_type": "fact",
+      "importance": 0.8,
+      "confidence": 0.8,
+      "source_type": "direct_input",
+      "created_at": "2026-01-06T12:00:00.288284Z",
+      "updated_at": "2026-01-06T12:00:00.288284Z",
+      "tags": ["async", "python"]
+    }
+  ]
+}
+```
 
 ---
 
@@ -494,6 +688,19 @@ Save a file artifact.
 - Maximum size: 1MB
 - Saving to a path that already exists is refused (`ALREADY_EXISTS`). To replace a file, call `delete_artifact` first
 
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Artifact saved successfully",
+  "path": "/project/notes.md",
+  "artifact_id": "4697d431-7431-45d6-9719-80d95c0e0da5",
+  "content_type": "text/markdown",
+  "size": 27,
+  "storage_path": "artifacts/project/notes.md"
+}
+```
+
 ---
 
 ### retrieve_artifact
@@ -509,6 +716,17 @@ Get a stored artifact.
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `path` | string | Yes | Artifact path to retrieve |
+
+**Response:**
+```json
+{
+  "success": true,
+  "content": "# Notes\n\nContent here...",
+  "path": "/project/notes.md",
+  "content_type": "text/markdown",
+  "size": 27
+}
+```
 
 ---
 
@@ -538,6 +756,23 @@ List artifacts in a directory, with optional name filtering.
 }
 ```
 
+**Response:**
+```json
+{
+  "success": true,
+  "path": "/project",
+  "folders": [],
+  "files": [
+    {
+      "name": "notes.md",
+      "size": 27,
+      "content_type": "text/markdown",
+      "last_modified": "2026-01-06T12:00:00.531000+00:00"
+    }
+  ]
+}
+```
+
 **Notes:**
 - Returns immediate contents only (not recursive)
 - `name_pattern` performs case-insensitive substring matching against both file and folder names
@@ -559,6 +794,14 @@ Delete a stored artifact.
 | `path` | string | Yes | Artifact path to delete |
 
 > **Permission:** `delete_artifact` requires the `delete` scope.
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Artifact deleted: /project/old-notes.md"
+}
+```
 
 #### Using Artifacts Well
 

@@ -693,7 +693,7 @@ POST https://api.penfield.app/api/v2/memories/{memory_id}/evolve
     "new_memory_id": "660f9500-f30c-52e5-b827-557766551111",
     "evolution_id": "aa0e8400-e29b-41d4-a716-446655440005",
     "evolution_type": "correction",
-    "version": 2
+    "version": 1
   },
   "meta": {...}
 }
@@ -707,7 +707,7 @@ POST https://api.penfield.app/api/v2/memories/{memory_id}/evolve
 | `new_memory_id` | The new version. It is a new memory with its own id |
 | `evolution_id` | Identifier of the evolution record |
 | `evolution_type` | The type that was requested |
-| `version` | Version number of the new memory |
+| `version` | Version field on the evolve response (`1`). Read the incremented chain version (`2`, `3`, ...) from the new memory's `metadata.version_number` or from [Memory Evolution History](#memory-evolution-history) |
 
 ### How Evolve Works
 

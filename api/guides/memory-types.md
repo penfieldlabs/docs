@@ -6,7 +6,7 @@ How to choose the right memory type for your content.
 
 ## Overview
 
-Penfield supports 11 memory types. Choosing the right type improves search relevance and knowledge graph organization.
+Penfield supports 11 memory types. Choosing the right type lets you filter searches with `memory_types` and keeps your knowledge graph organized (memory type itself does not change unfiltered search ranking).
 
 ---
 
