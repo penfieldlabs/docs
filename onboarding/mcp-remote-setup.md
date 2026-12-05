@@ -2,8 +2,6 @@
 
 Penfield works with any AI platform that supports MCP (Model Context Protocol) via `mcp-remote`. This guide covers setup for popular platforms.
 
-> **Antigravity** connects to Penfield directly and does not need `mcp-remote`. See [Antigravity Setup](antigravity-setup.md).
-
 ---
 
 ## Prerequisites
@@ -45,50 +43,10 @@ If authorization doesn't trigger automatically, try restarting the application a
 
 ## Platform-Specific Instructions
 
-- [Perplexity](#perplexity)
 - [Windsurf](#windsurf)
 - [Cursor](#cursor)
 - [LM Studio](#lm-studio)
 - [Other Platforms](#other-platforms)
-
----
-
-## Perplexity
-
-Perplexity Desktop has a built-in connector interface that doesn't require editing JSON files directly.
-
-### Step 1: Open Settings
-
-Click the **Settings** icon in Perplexity Desktop, then click **Connectors**.
-
-![Perplexity settings showing Connectors option](./img/perplexity-01-settings.png)
-
-### Step 2: Add Connector
-
-Click **Add Connector**.
-
-![Connectors page with Add Connector option](./img/perplexity-02-connectors.png)
-
-### Step 3: Configure (Simple View)
-
-On the **Simple** tab, enter:
-
-| Field | Value |
-|-------|-------|
-| **Server Name** | `Penfield` |
-| **Command** | `npx -y mcp-remote https://mcp.penfield.app/` |
-
-![Simple configuration view](./img/perplexity-03-simple.png)
-
-### Step 4: Verify Advanced Settings
-
-Click the **Advanced** tab to confirm the JSON matches:
-
-![Advanced view showing JSON configuration](./img/perplexity-04-advanced.png)
-
-### Step 5: Save and Restart
-
-Click **Save**, then restart Perplexity Desktop. If you haven't authorized Penfield previously, a browser window will open for authorization.
 
 ---
 
