@@ -396,6 +396,7 @@ POST https://api.penfield.app/api/v2/documents/{document_id}/reprocess
 ### Future Behavior
 
 When implemented, this will:
+
 1. Retrieve the original document from storage
 2. Re-run chunking with current algorithms
 3. Replace existing chunks

@@ -230,14 +230,17 @@ Common configuration file locations:
 ## Troubleshooting
 
 **Authorization doesn't trigger:**
+
 - Restart the application after adding the configuration
 - Try authorizing through a different application first
 
 **"Command not found" or npm errors:**
+
 - Ensure Node.js is installed: `node --version`
 - Try installing mcp-remote globally: `npm install -g mcp-remote`
 
 **Tools not appearing:**
+
 - Verify the JSON syntax is correct (no trailing commas, matching braces)
 - Check that you're in the correct mode (e.g., Agent mode in Cursor)
 - Restart the application

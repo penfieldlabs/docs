@@ -17,6 +17,7 @@ Penfield supports 11 memory types. Choosing the right type lets you filter searc
 Verified information or knowledge that can be referenced.
 
 **Use when:**
+
 - Storing confirmed, objective information
 - Recording data points, statistics, or measurements
 - Saving information that won't change frequently
@@ -35,6 +36,7 @@ Verified information or knowledge that can be referenced.
 Derived understanding, patterns, or realizations.
 
 **Use when:**
+
 - Recording conclusions drawn from multiple facts
 - Noting patterns or trends discovered
 - Capturing "aha moments" or realizations
@@ -53,6 +55,7 @@ Derived understanding, patterns, or realizations.
 Conversational context or dialogue worth preserving.
 
 **Use when:**
+
 - Saving important discussion context
 - Recording decisions made in conversation
 - Preserving dialogue that may be referenced later
@@ -70,6 +73,7 @@ Conversational context or dialogue worth preserving.
 Updates or corrections to previous information.
 
 **Use when:**
+
 - Fixing incorrect information
 - Updating outdated facts
 - Recording that previous understanding was wrong
@@ -89,6 +93,7 @@ Updates or corrections to previous information.
 External references, citations, or links.
 
 **Use when:**
+
 - Storing URLs to documentation
 - Recording book/paper citations
 - Linking to external resources
@@ -106,6 +111,7 @@ External references, citations, or links.
 Action items, todos, or pending work.
 
 **Use when:**
+
 - Recording work that needs to be done
 - Tracking follow-up items
 - Noting things to investigate later
@@ -123,6 +129,7 @@ Action items, todos, or pending work.
 Learned behavior patterns or approaches.
 
 **Use when:**
+
 - Recording successful problem-solving approaches
 - Documenting preferred methods or workflows
 - Saving techniques that work well
@@ -145,6 +152,7 @@ These types support AI identity and personality persistence.
 Conversation state snapshots for session continuity.
 
 **Use when:**
+
 - Saving conversation state for later resumption
 - Creating restore points during long sessions
 - Preserving context before context window limits
@@ -163,6 +171,7 @@ Conversation state snapshots for session continuity.
 Core AI identity information (immutable). **Protected type** — cannot be created or updated via `POST /api/v2/memories` or `PUT /api/v2/memories/{id}`. Managed through the `/api/v2/personality` endpoints. MCP users cannot create these via the `store` tool.
 
 **Use when:**
+
 - Defining fundamental identity characteristics
 - Setting core values or principles
 - Establishing unchanging traits
@@ -182,6 +191,7 @@ Core AI identity information (immutable). **Protected type** — cannot be creat
 AI personality characteristics (evolvable). **Protected type** — cannot be created or updated via `POST /api/v2/memories` or `PUT /api/v2/memories/{id}`. Managed through the `/api/v2/personality` endpoints. MCP users cannot create these via the `store` tool.
 
 **Use when:**
+
 - Recording communication style preferences
 - Noting interaction patterns
 - Tracking evolving behavioral tendencies
@@ -201,6 +211,7 @@ AI personality characteristics (evolvable). **Protected type** — cannot be cre
 User-AI relationship information.
 
 **Use when:**
+
 - Recording rapport or trust level
 - Noting communication preferences with specific users
 - Tracking relationship history

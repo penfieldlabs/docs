@@ -32,6 +32,7 @@ Your AI will confirm it remembered, and that information will be available next 
 > 📝 **NEW: Using Tags for Organization**
 >
 > You can tag memories for easier retrieval later:
+>
 > - "Remember this and tag it as 'legal': Sarah handles all IP matters"
 > - "Store this under 'q1-planning': Budget approved for 3 new hires"
 >

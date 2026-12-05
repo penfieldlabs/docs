@@ -27,6 +27,7 @@ How to get the most out of Penfield's memory system.
 ```
 
 The rich memory includes:
+
 - Context (what you were doing)
 - Evidence (how you verified it)
 - Solution (what to do about it)
@@ -83,6 +84,7 @@ Tags may contain only `a-z`, `0-9` and `-`. Other characters are removed, so `pr
 ### Always Connect Related Memories
 
 After storing a memory, ask yourself:
+
 1. Does this update or correct something? → `supersedes`, `updates`
 2. Does this provide evidence? → `supports`, `contradicts`
 3. Is this an example of something? → `example_of`, `implements`
@@ -170,6 +172,7 @@ Through the REST API the field is `source_types`, an array of [source type value
 Checkpoint names are **unique per tenant** — saving with a duplicate name will fail with an error. Use descriptive names that include context like dates or session identifiers (e.g., `"Auth Investigation - 2026-02-11"`, `"Sprint 4 Handoff"`).
 
 Good times to save context:
+
 - End of a debugging session
 - Before switching tasks
 - After making a key discovery
@@ -185,6 +188,7 @@ Good times to save context:
 ```
 
 Include:
+
 - What you investigated
 - What you found
 - Key memories to reference
@@ -283,6 +287,7 @@ if memory_type not in VALID_TYPES:
 ### Use Appropriate Scopes
 
 Request only the scopes you need:
+
 - `read` - Read memories, search
 - `write` - Create and update memories, relationships, documents and artifacts
 - `delete` - Delete memories, relationships, documents and artifacts
@@ -332,6 +337,7 @@ def get_memory(memory_id):
 ### Don't Store Ephemeral Data
 
 Avoid storing:
+
 - Temporary calculations
 - Intermediate processing results
 - Data that changes every second

@@ -247,6 +247,7 @@ Store architecture decisions and keep them connected:
 ```
 
 **Agent B resuming:**
+
 1. Search for handoff: `GET /api/v2/memories?memory_type=checkpoint`
 2. Parse checkpoint content
 3. Fetch referenced memories

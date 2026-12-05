@@ -42,6 +42,7 @@ POST https://api.penfield.app/api/v2/memories/{memory_id}/tags
 ### Tag Normalization
 
 Tags are automatically normalized:
+
 - Converted to lowercase
 - Spaces and underscores replaced with hyphens
 - Every character other than `a-z`, `0-9` and `-` is removed

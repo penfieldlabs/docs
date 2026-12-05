@@ -51,6 +51,7 @@ curl -X POST https://api.penfield.app/api/v2/auth/refresh \
 ```
 
 **Prevention:**
+
 - Store token expiry time: `expires_at = time.time() + expires_in`
 - Refresh proactively when `time.time() > expires_at - 300`
 
@@ -71,6 +72,7 @@ The message lists the scopes that would allow the call.
 
 **Solution:**
 Use a token (or an API key) that has the required scope:
+
 - `read` - For reading/searching
 - `write` - For creating/updating
 - `delete` - For deleting memories, relationships, documents and artifacts
@@ -198,6 +200,7 @@ See [Relationship Types Guide](./relationship-types.md).
 **Symptom:** Results return but with low scores (< 0.1)
 
 **Solutions:**
+
 1. Include more keywords in your memories
 2. Use more descriptive content
 3. Check if your query matches the language in your memories
@@ -205,11 +208,13 @@ See [Relationship Types Guide](./relationship-types.md).
 ### Results Not in Expected Order
 
 The hybrid search combines:
+
 - BM25 (keyword matching)
 - Vector (semantic similarity)
 - Graph (relationship traversal)
 
 If important results appear lower:
+
 1. Include relevant keywords in their content
 2. Add more relationships to them
 3. Adjust the search weights (`bm25_weight`, `vector_weight`, `graph_weight`) toward the method that should count most
@@ -295,6 +300,7 @@ def api_call():
 **Symptom:** `SSL: CERTIFICATE_VERIFY_FAILED`
 
 **Solutions:**
+
 1. Update your CA certificates
 2. Check system time is correct
 3. Don't disable SSL verification in production
@@ -306,6 +312,7 @@ def api_call():
 ### "Memory not found" (404)
 
 **Causes:**
+
 1. Memory was deleted
 2. Wrong UUID
 3. Memory belongs to different tenant
@@ -330,6 +337,7 @@ curl -X GET "https://api.penfield.app/api/v2/memories/$MEMORY_ID" \
 **Cause:** Trying to create a duplicate relationship
 
 **Solutions:**
+
 1. Check if relationship exists first
 2. Use a different relationship type
 3. Update existing relationship instead
@@ -339,6 +347,7 @@ curl -X GET "https://api.penfield.app/api/v2/memories/$MEMORY_ID" \
 Creating A → B → C → A can cause infinite traversal loops.
 
 **Prevention:**
+
 - Design relationships as directed acyclic graphs when possible
 - Set `max_depth` limits on traversal operations
 
@@ -349,6 +358,7 @@ Creating A → B → C → A can cause infinite traversal loops.
 ### "Invalid path" (400)
 
 **Path rules:**
+
 - Must start with `/`
 - Must include filename (not just directory)
 - No `..` (path traversal)
@@ -370,6 +380,7 @@ Creating A → B → C → A can cause infinite traversal loops.
 Saving does not overwrite. There is no call that updates an artifact in place.
 
 **Solutions:**
+
 1. Delete the existing artifact, then save the new content at the same path
 2. Save under a different path
 
@@ -380,6 +391,7 @@ Saving does not overwrite. There is no call that updates an artifact in place.
 ### Tool Not Working
 
 **Checklist:**
+
 1. MCP server URL correct? It is `https://mcp.penfield.app`
 2. Is the connector signed in? The MCP server uses an OAuth sign-in, not an API key. If tools stopped working, [reconnect](../../onboarding/reconnect-penfield.md)
 3. Does the tool appear in your client's tool list? See the [tool reference](../../mcp/mcp-integration.md)
@@ -388,6 +400,7 @@ Saving does not overwrite. There is no call that updates an artifact in place.
 ### Personality Not Loading (awaken)
 
 **Solution:**
+
 1. Check if personality is configured in Portal
 2. Call `awaken` at conversation start
 3. Or use `restore_context("awakening")`
@@ -429,6 +442,7 @@ echo $TOKEN | cut -d. -f2 | base64 -d 2>/dev/null | jq
 ```
 
 Check:
+
 - `exp` - Expiration time
 - `scopes` - Granted scopes (a list)
 - `tenant_id` - Correct tenant

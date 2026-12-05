@@ -74,6 +74,7 @@ The MCP server does not accept a raw API key (`tm_..._ak_...`) as its bearer tok
 ## Tool Parameters
 
 > **Note:** MCP tool parameters use different names than the REST API. The MCP server maps them internally:
+>
 > - MCP `from_memory` / `to_memory` → REST API `from_id` / `to_id`
 > - MCP `start_memory` → REST API `start_memory_id`
 > - MCP `memory_id` → REST API `id` (in path)
@@ -195,6 +196,7 @@ Hybrid search (BM25 + vector + graph). Use when you need context before respondi
 ```
 
 **Notes:**
+
 - Memory hits include `id`, `content`, `type`, `relevance`, `created`, and `tags` (for full score breakdowns and `metadata.graph_context`, use [`POST /api/v2/search/hybrid`](../api/endpoints/search.md#hybrid-search)).
 - Document chunk hits additionally include `source_type: "document"`, `filename`, `document_id`, `content_with_context`, `chunk_index`, and `total_chunks`.
 - Memories linked with `connect` (including `supersedes`) remain active and appear in `recall` results alongside newer memories; only memories replaced through [`POST /api/v2/memories/{id}/evolve`](../api/endpoints/analysis.md#evolve-memory) or contradiction resolution are deactivated and excluded from search.
@@ -319,6 +321,7 @@ Create a relationship between two memories.
 | `strength` | number | No | 0.0-1.0 (default: 0.5) |
 
 > **MCP ↔ REST Parameter Mapping:**
+>
 > - MCP `from_memory` → REST API `from_id`
 > - MCP `to_memory` → REST API `to_id`
 
@@ -354,6 +357,7 @@ Remove a relationship between two memories.
 | `to_memory` | UUID | Yes | Target memory ID |
 
 > **MCP ↔ REST Parameter Mapping:**
+>
 > - MCP `from_memory` → REST API `from_id`
 > - MCP `to_memory` → REST API `to_id`
 
@@ -655,6 +659,7 @@ List saved checkpoints with optional filtering and pagination.
 | `has_more` | Whether more results exist beyond this page |
 
 **Notes:**
+
 - `name_pattern` performs case-insensitive substring matching across all pages
 - `include_descriptions` adds full description text (can be large)
 - Contexts are ordered by creation date (newest first)
@@ -679,6 +684,7 @@ Save a file artifact.
 | `path` | string | Yes | Path starting with / (e.g., /project/file.txt) |
 
 **Path rules:**
+
 - Must start with `/`
 - Must specify filename (not directory)
 - No path traversal (`..`)
@@ -774,6 +780,7 @@ List artifacts in a directory, with optional name filtering.
 ```
 
 **Notes:**
+
 - Returns immediate contents only (not recursive)
 - `name_pattern` performs case-insensitive substring matching against both file and folder names
 

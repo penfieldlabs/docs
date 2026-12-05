@@ -191,6 +191,7 @@ The fundamental unit of storage:
 ### Hybrid Search
 
 Combines via Reciprocal Rank Fusion (RRF):
+
 - BM25 text search (keywords)
 - Vector similarity (semantic)
 - Graph expansion (relationships)

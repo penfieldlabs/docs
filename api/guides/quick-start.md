@@ -203,6 +203,7 @@ curl -X POST https://api.penfield.app/api/v2/auth/refresh \
 
 ### "Validation failed"
 Check your request body. Common issues:
+
 - `content` must be 1-10,000 characters
 - `importance` must be 0.0-1.0
 - `memory_type` must be one of the valid types

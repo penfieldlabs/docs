@@ -119,6 +119,7 @@ API keys carry the permissions chosen when the key was created in the portal (re
 The simplest authentication method. Exchange an API key for JWT tokens.
 
 **When to use:**
+
 - Getting started quickly
 - Server-to-server integrations
 - Scripts, CI, and headless MCP automation (the returned JWT `access_token` works on both `https://api.penfield.app/api/v2` and `https://mcp.penfield.app`; raw `tm_..._ak_...` keys are only sent to `/api/v2/auth/token`)
@@ -190,11 +191,13 @@ curl -X GET https://api.penfield.app/api/v2/auth/verify \
 For CLI tools, headless applications, and devices without a browser.
 
 **When to use:**
+
 - CLI tools
 - IoT devices
 - Any headless environment
 
 **Benefits:**
+
 - Supports refresh tokens with `offline_access` scope
 - User authorizes on a separate device
 - Follows RFC 8628 standard
@@ -309,6 +312,7 @@ curl -X POST "$TOKEN_URL" \
 For desktop/web applications with browser redirect capability.
 
 **When to use:**
+
 - Desktop applications
 - Web applications
 - Any app that can open a browser and handle redirects
@@ -387,6 +391,7 @@ curl -X POST "$TOKEN_URL" \
 Refresh tokens allow obtaining new access tokens without re-authentication.
 
 **Requirements:**
+
 - OAuth flows: Request `offline_access` scope during initial authorization
 - API Key Exchange: Returns refresh tokens automatically
 
