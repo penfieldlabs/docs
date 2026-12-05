@@ -33,8 +33,10 @@ echo "Got token: ${TOKEN:0:20}..."
 
 ## Step 2: Store Your First Memory
 
+Run the remaining steps in the same terminal. This command saves the first memory’s ID in `MEMORY1` for Step 4.
+
 ```bash
-curl -X POST https://api.penfield.app/api/v2/memories \
+MEMORY1=$(curl -fsS -X POST https://api.penfield.app/api/v2/memories \
 -H "Authorization: Bearer $TOKEN" \
 -H "Content-Type: application/json" \
 -d '{
@@ -42,10 +44,10 @@ curl -X POST https://api.penfield.app/api/v2/memories \
   "memory_type": "fact",
   "importance": 0.8,
   "tags": ["penfield", "intro"]
-}'
+}' | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['id'])")
 ```
 
-**Response:**
+**Example API response:**
 ```json
 {
   "status": "success",
@@ -113,7 +115,7 @@ Store another memory and connect them:
 
 ```bash
 # Store a second memory
-MEMORY2=$(curl -s -X POST https://api.penfield.app/api/v2/memories \
+MEMORY2=$(curl -fsS -X POST https://api.penfield.app/api/v2/memories \
 -H "Authorization: Bearer $TOKEN" \
 -H "Content-Type: application/json" \
 -d '{
@@ -129,7 +131,7 @@ curl -X POST https://api.penfield.app/api/v2/relationships \
 -H "Content-Type: application/json" \
 -d "{
   \"from_id\": \"$MEMORY2\",
-  \"to_id\": \"550e8400-e29b-41d4-a716-446655440000\",
+  \"to_id\": \"$MEMORY1\",
   \"relationship_type\": \"supports\",
   \"strength\": 0.8
 }"

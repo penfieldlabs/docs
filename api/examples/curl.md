@@ -8,24 +8,40 @@ Complete cURL examples for the Penfield API.
 
 ### Get JWT Token
 
-```bash
-curl -X POST https://api.penfield.app/api/v2/auth/token \
--H "Authorization: Bearer tm_your_tenant_ak_your_key" \
--H "Content-Type: application/json"
-```
+Use your Penfield API key to request an access token and a refresh token. Run the following examples in the same Bash session.
 
 ### Set Token Variable
 
+Paste this function into Bash. It checks the response and saves both tokens for subsequent commands.
+
 ```bash
-# Get token and save to variable (using python3 for JSON parsing)
-export JWT_TOKEN=$(curl -s -X POST https://api.penfield.app/api/v2/auth/token \
--H "Authorization: Bearer tm_your_tenant_ak_your_key" \
--H "Content-Type: application/json" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['access_token'])")
+penfield_token_request() {
+  local response tokens
+  response=$(curl -fsS -X POST "$@") || return 1
+  tokens=$(python3 -c '
+import json, sys
 
-echo "Token: ${JWT_TOKEN:0:20}..."
+data = json.load(sys.stdin)["data"]
+pair = [data["access_token"], data["refresh_token"]]
+if not all(isinstance(t, str) and t and not any(c.isspace() for c in t) for t in pair):
+    sys.exit("Expected an access token and a refresh token")
+print(*pair, sep="\t")
+' <<< "$response") || return 1
 
-# Alternative with jq (if installed)
-# export JWT_TOKEN=$(curl -s ... | jq -r '.data.access_token')
+  IFS=$'\t' read -r JWT_TOKEN REFRESH_TOKEN <<< "$tokens"
+  export JWT_TOKEN REFRESH_TOKEN
+}
+```
+
+Sign in once. Bash hides the API key as you type.
+
+```bash
+read -rsp 'Penfield API key: ' PENFIELD_API_KEY
+printf '\n'
+penfield_token_request https://api.penfield.app/api/v2/auth/token \
+  -H "Authorization: Bearer $PENFIELD_API_KEY" \
+  -H "Content-Type: application/json"
+unset PENFIELD_API_KEY
 ```
 
 ### Verify Token
@@ -417,28 +433,15 @@ echo "Done"
 
 ### Token Refresh Script
 
+After signing in above, paste this function into the same Bash session. Run `refresh_penfield` whenever you need a new access token. Each successful refresh also saves the replacement refresh token for the next call. For tokens obtained through OAuth, use the [OAuth refresh endpoint](../endpoints/authentication.md#refresh-request-oauth-tokens).
+
 ```bash
-#!/bin/bash
-# refresh-token.sh - Refresh expired token
-# Note: Uses the refresh_token returned by the API key exchange (POST /api/v2/auth/token).
-# Tokens from an OAuth flow are refreshed at the OAuth token endpoint instead (see Authentication).
+refresh_penfield() {
+  local payload
+  payload=$(python3 -c 'import json, os; print(json.dumps({"refresh_token": os.environ["REFRESH_TOKEN"]}))') || return 1
+  penfield_token_request https://api.penfield.app/api/v2/auth/refresh \
+    -H "Content-Type: application/json" --data-binary @- <<< "$payload"
+}
 
-REFRESH_TOKEN="your_refresh_token"
-BASE_URL="https://api.penfield.app"
-
-RESPONSE=$(curl -s -X POST "$BASE_URL/api/v2/auth/refresh" \
--H "Content-Type: application/json" \
--d "{\"refresh_token\": \"$REFRESH_TOKEN\"}")
-
-NEW_TOKEN=$(echo "$RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['access_token'])")
-NEW_REFRESH=$(echo "$RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin)['data'].get('refresh_token', ''))")
-
-echo "New access token: ${NEW_TOKEN:0:20}..."
-export JWT_TOKEN=$NEW_TOKEN
-
-# Important: Save the new refresh token (tokens rotate per RFC 9700)
-if [ -n "$NEW_REFRESH" ]; then
-  echo "New refresh token received (old one is now invalid)"
-  export REFRESH_TOKEN=$NEW_REFRESH
-fi
+refresh_penfield
 ```

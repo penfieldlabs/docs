@@ -9,7 +9,7 @@ Complete Python examples for interacting with the Penfield API.
 ### Installation
 
 ```bash
-pip install httpx  # or requests
+python -m pip install httpx
 ```
 
 ### Client Class
@@ -134,10 +134,11 @@ class PenfieldClient:
 
     def delete_memory(self, memory_id: str) -> None:
         """Delete a memory."""
-        self._client.delete(
+        response = self._client.delete(
             f"{self.base_url}/api/v2/memories/{memory_id}",
             headers=self._headers()
         )
+        response.raise_for_status()
 
     # Search operations
     def search(
