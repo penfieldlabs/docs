@@ -92,7 +92,7 @@ If the app can only start local MCP servers, or does not support OAuth sign-in f
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.penfield.app/"
+        "https://mcp.penfield.app"
       ]
     }
   }

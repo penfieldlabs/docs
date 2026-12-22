@@ -22,7 +22,7 @@ Most platforms use the same core configuration. Copy and adapt as needed:
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.penfield.app/"
+        "https://mcp.penfield.app"
       ]
     }
   }
@@ -82,7 +82,7 @@ Add the Penfield configuration:
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.penfield.app/"
+        "https://mcp.penfield.app"
       ]
     }
   }
@@ -129,7 +129,7 @@ Add the Penfield configuration:
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.penfield.app/"
+        "https://mcp.penfield.app"
       ]
     }
   }
@@ -166,7 +166,7 @@ Add the Penfield configuration and save the file:
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.penfield.app/"
+        "https://mcp.penfield.app"
       ]
     }
   }
@@ -210,7 +210,7 @@ Any AI platform that supports `mcp-remote` can use Penfield. Add this configurat
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.penfield.app/"
+        "https://mcp.penfield.app"
       ]
     }
   }
