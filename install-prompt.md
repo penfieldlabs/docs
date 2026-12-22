@@ -40,7 +40,7 @@ Overview written for AI models: https://docs.penfield.app/llms.txt
      "mcpServers": {
        "Penfield": {
          "command": "npx",
-         "args": ["-y", "mcp-remote", "https://mcp.penfield.app/"]
+         "args": ["-y", "mcp-remote", "https://mcp.penfield.app"]
        }
      }
    }
